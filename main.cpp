@@ -7,11 +7,6 @@
 #include <cstdio>       // For remove, rename, fopen, fclose, FILE
 #include <cstdlib>      // For std::stoi (used with base 8 for chmod)
 
-// --- Helper Functions (Same as before, they don't use vector) ---
-
-/**
- * @brief Converts the mode_t (permission bits) into the standard 'rwxrwxrwx' string.
- */
 std::string get_permissions_string(mode_t mode) {
     std::string perms = "----------";
     if (S_ISDIR(mode)) perms[0] = 'd';
@@ -27,9 +22,8 @@ std::string get_permissions_string(mode_t mode) {
     return perms;
 }
 
-/**
- * @brief Lists the contents of a directory, including permissions.
- */
+ // Lists the contents of a directory, including permissions.
+ 
 void list_directory(const std::string& path) {
     DIR* dir = opendir(path.c_str());
     if (dir == nullptr) {
@@ -167,7 +161,7 @@ bool change_permissions(const std::string& path, int octal_mode) {
     }
 }
 
-// --- Command Parsing and Main Logic ---
+// --- Parsing and Main Logic ---
 
 // Utility to find the position of the first space after the command
 size_t find_first_arg_start(const std::string& command) {
@@ -227,8 +221,6 @@ int main() {
             DIR* test_dir = opendir(new_dir.c_str());
             if (test_dir != nullptr) {
                 closedir(test_dir);
-                
-                // **Path Manipulation Logic (Day 2)**
                 if (new_dir.rfind("/", 0) == 0) {
                     // Absolute path
                     current_path = new_dir;
